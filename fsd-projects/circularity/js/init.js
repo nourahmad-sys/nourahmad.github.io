@@ -95,10 +95,19 @@ drawCircle();
                 circle.x = 0;
             }
             
+            if (circle.x < 0) {
+    circle.x = game.width; 
+}
+
+
             // TODO 6 : YOUR CODE STARTS HERE //////////////////////
           if ( circle.y > canvas.height ) {
                 circle.y = 0;
             }
+    if (circle.y < 0) {
+         circle.y = game.height;
+         } 
+            
 
 
             // YOUR TODO 6 CODE ENDS HERE //////////////////////////

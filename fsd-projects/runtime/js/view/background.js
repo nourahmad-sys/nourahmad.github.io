@@ -5,7 +5,7 @@ var background = function (window) {
     var draw = window.opspark.draw;
     var createjs = window.createjs;
     
-    /*
+    /*  
      * Create a background view for our game application
      */
     window.opspark.makeBackground = function(app,ground) {
@@ -29,28 +29,53 @@ var background = function (window) {
         // ANIMATION VARIABLES HERE //////////////////////////////////////
         //////////////////////////////////////////////////////////////////
         // TODO (several):
-      
-      
+      var tree;
+      var buildings = [];
+
         // called at the start of game and whenever the page is resized
         // add objects for display in background. draws each image added to the background once
         function render() {
-            background.removeAllChildren();
 
+            background.removeAllChildren();
+           
             // TODO 1:
             // this currently fills the background with an obnoxious yellow;
             // you should modify both the height and color to suit your game
-            var backgroundFill = draw.rect(canvasWidth,canvasHeight,'yellow');
+            var backgroundFill = draw.rect(canvasWidth,canvasHeight,'blue');
             background.addChild(backgroundFill);
             
             // TODO 2: - Add a moon and starfield
-            
+            var moon = draw.bitmap("img/moon.png");
+moon.x = 1000;
+moon.y = 20;
+moon.scaleX = 1.0;
+moon.scaleY = 1.0;
+background.addChild(moon);
+
+for(var i = 0; i < 1000; i++) {
+  var circle = draw.circle(4, "white", "LightGray", 1);
+  circle.x = canvasWidth * Math.random();
+  circle.y = groundY * Math.random();
+  background.addChild(circle);
+}
             
             // TODO 4: Part 1 - Add buildings!     Q: This is before TODO 4 for a reason! Why?
-            
-            
+
+            for (var i = 0; i < 5; ++i) {
+  var buildingHeight =  Math.random() *200 
+  var building = draw.rect(75, buildingHeight, "Gray", "blue", 1);
+  building.x = 200 * i;
+  building.y = groundY - buildingHeight;
+  background.addChild(building);
+  buildings.push(building);
+
+}
             // TODO 3: Part 1 - Add a tree
-            
-            
+               tree = draw.bitmap("img/tree.png");
+               tree.x = -50;
+               tree.y = ground.y -235;
+               background.addChild(tree);
+           
         } // end of render function - DO NOT DELETE
         
         
@@ -61,13 +86,27 @@ var background = function (window) {
             var canvasWidth = app.canvas.width;
             var canvasHeight = app.canvas.height;
             var groundY = ground.y;
+
             
             // TODO 3: Part 2 - Move the tree!
-            
-            
-            // TODO 4: Part 2 - Parallax
-            
+tree.x = tree.x + -3;
 
+if (tree.x < -100) {
+  tree.x = canvasWidth;
+}
+  
+            // TODo 4: Part 2 - Parallax
+
+// buildings.x = building.x + -1;
+for (var i = 0; i <  buildings.length; i++) {
+  var eachElement =  buildings[i];
+
+ eachElement.x = eachElement.x - 10
+
+ if (eachElement.x < -100) {
+   eachElement.x = canvasWidth;
+}
+}
         } // end of update function - DO NOT DELETE
         
         
